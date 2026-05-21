@@ -4,8 +4,10 @@ import com.anz.userapplication.domain.User
 import com.anz.userapplication.domain.UserRepository
 import com.anz.userapplication.domain.util.Resource
 import jakarta.inject.Inject
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOn
 
 class UserRepositoryImpl @Inject constructor(
     private val api: UserApiService,
@@ -44,5 +46,5 @@ class UserRepositoryImpl @Inject constructor(
                 )
             )
         }
-    }
+    }.flowOn(Dispatchers.IO)
 }
